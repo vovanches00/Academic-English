@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медицинская техника — 30 терминов</title>
+<style>
+  :root {
+    --ink: #172033;
+    --paper: #f4f7fb;
+    --muted: #5c6778;
+    --line: #d5dbe3;
+    --accent: #1f3a5f;
+    --teal: #1a6b5c;
+    --dark: #12243d;
+    --cream: #eef4f8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #12243d; background: var(--dark); color: #172033; color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
+  .deck { position: relative; width: 100%; min-height: 100vh; min-height: 100dvh; }
+  .slide {
+    display: none;
+    width: 100vw; height: 100vh; height: 100dvh;
+    overflow: hidden;
+    background: #f4f7fb; background: var(--paper);
+  }
+  .slide.on { display: -webkit-flex; display: flex; }
+  .slide.dark { background: #12243d; background: var(--dark); color: #eef4f8; color: var(--cream); }
+  .slide.dark .kicker { color: #7eb8aa; }
+  .slide.dark .lede { color: #c8d6e4; }
+  .title-slide, .close-slide {
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-justify-content: center; justify-content: center;
+    padding: 7vh 9vw 11vh;
+  }
+  .term { -webkit-flex-direction: row; flex-direction: row; }
+  .body {
+    -webkit-flex: 1; flex: 1;
+    min-width: 0;
+    padding: 6vh 4vw 10vh 5vw;
+    display: -webkit-flex; display: flex;
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-justify-content: center; justify-content: center;
+    text-align: left;
+  }
+  .photo {
+    width: 42vw; -webkit-flex: 0 0 42vw; flex: 0 0 42vw;
+    background: #e8eef5;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    padding: 3vh 2vw;
+  }
+  .photo img {
+    max-width: 100%; max-height: 88vh; max-height: 88dvh;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 8px 28px rgba(18,36,61,.12);
+  }
+  .kicker {
+    margin: 0 0 12px;
+    color: #1f3a5f; color: var(--accent);
+    font-family: "Segoe UI", Calibri, sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-size: 46px; font-size: clamp(28px, 3.8vw, 50px);
+    line-height: 1.08; font-weight: 700;
+  }
+  .en {
+    margin: 10px 0 0;
+    font-family: "Segoe UI", Calibri, sans-serif;
+    font-size: 22px; font-size: clamp(16px, 2vw, 24px);
+    color: #1a6b5c; color: var(--teal);
+    font-weight: 700;
+  }
+  .desc {
+    margin: 18px 0 0;
+    max-width: 36em;
+    font-size: 19px; font-size: clamp(15px, 1.5vw, 20px);
+    line-height: 1.38;
+  }
+  .etym {
+    margin: 14px 0 0;
+    max-width: 36em;
+    font-family: "Segoe UI", Calibri, sans-serif;
+    font-size: 15px; font-size: clamp(13px, 1.2vw, 16px);
+    line-height: 1.42;
+    color: #5c6778; color: var(--muted);
+  }
+  .lede { margin: 20px 0 0; max-width: 32em; font-size: 22px; line-height: 1.35; }
+  .hud {
+    position: fixed; left: 3vw; right: 3vw; bottom: 16px;
+    display: -webkit-flex; display: flex;
+    -webkit-justify-content: space-between; justify-content: space-between;
+    font-family: "Segoe UI", sans-serif; font-size: 13px;
+    color: #5c6778; pointer-events: none;
+  }
+  .notes { display: none; margin-top: 16px; font-family: "Segoe UI", sans-serif; font-size: 14px; line-height: 1.35; color: #5c6778; }
+  body.notes-on .notes { display: block; }
+  body.notes-on .slide.term { overflow: auto; }
+  body.notes-on .body { -webkit-justify-content: flex-start; justify-content: flex-start; }
+  @media print {
+    .hud { display: none; }
+    .slide {
+      display: -webkit-flex !important; display: flex !important;
+      page-break-after: always;
+      width: 297mm; height: 167mm;
+    }
+    .notes { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="slide dark title-slide on">
+  <p class="kicker">Терминоведение · медицинская техника</p>
+  <h1>30 приборов</h1>
+  <p class="lede">Русское и английское имя, краткое описание и этимология. Один прибор — одна терминологическая пара.</p>
+  <div class="notes">Стрелки и пробел — дальше. N — заметки докладчика. Печать в альбомной ориентации.</div>
+</section>
+
+<section class="slide term" data-i="1">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 1 / 30</p>
+    <h1>рентгеновский аппарат</h1>
+    <p class="en">X-ray machine</p>
+    <p class="desc">Аппарат, который получает изображение внутренних структур за счёт рентгеновского излучения.</p>
+    <p class="etym">Вильгельм Конрад Рентген, 1895. Лучи он назвал X-Strahlen. X в математике — неизвестная величина: природа лучей тогда не была ясна. В английском осталось X-ray. В русском аппарат назван по фамилии. Та же фамилия дала единицу экспозиционной дозы «рентген»: это не имя аппарата.</p>
+    <div class="notes">Один термин — одна пара: рентгеновский аппарат / X-ray machine. Этимология: Вильгельм Конрад Рентген, 1895. Лучи он назвал X-Strahlen.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/xray.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="2">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 2 / 30</p>
+    <h1>компьютерный томограф</h1>
+    <p class="en">CT scanner</p>
+    <p class="desc">Аппарат послойной рентгеновской съёмки: компьютер собирает срезы из многих проекций.</p>
+    <p class="etym">Греч. tomos «отрезок, слой» (от temnein «резать») и graphein «писать». Клинический сканер — Годфри Хаунсфилд, начало 1970-х. Слово старше компьютера. «Режет» луч, а не нож: на плёнке или в расчёте остаётся слой. CT — computed tomography. Второе английское имя для того же аппарата не вводят.</p>
+    <div class="notes">Один термин — одна пара: компьютерный томограф / CT scanner. Этимология: Греч. tomos «отрезок, слой» (от temnein «резать») и graphein «писать». Клинический сканер — Годфри Хаунсфилд, начало 1970-х.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/ct.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="3">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 3 / 30</p>
+    <h1>магнитно-резонансный томограф</h1>
+    <p class="en">MRI scanner</p>
+    <p class="desc">Аппарат, который строит изображение по сигналу ядер водорода в сильном магните. Ионизирующего излучения нет.</p>
+    <p class="etym">Magnetic resonance imaging. Метод вырос из nuclear magnetic resonance. Из клинического имени убрали nuclear: пациенты связывали это слово с радиацией. Физика осталась ядерным магнитным резонансом, в паспорте аппарата её нет.</p>
+    <div class="notes">Один термин — одна пара: магнитно-резонансный томограф / MRI scanner. Этимология: Magnetic resonance imaging. Метод вырос из nuclear magnetic resonance.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/mri.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="4">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 4 / 30</p>
+    <h1>ультразвуковой аппарат</h1>
+    <p class="en">ultrasound machine</p>
+    <p class="desc">Аппарат, который строит изображение по отражённому звуку выше порога слуха.</p>
+    <p class="etym">Лат. ultra «по ту сторону, дальше» и англ. sound «звук». В диагностику метод пришёл из гидролокации. Ultra здесь значит «выше слышимого», не «особо точный». Русское «ультразвук» калькирует ту же границу слуха.</p>
+    <div class="notes">Один термин — одна пара: ультразвуковой аппарат / ultrasound machine. Этимология: Лат. ultra «по ту сторону, дальше» и англ. sound «звук». В диагностику метод пришёл из гидролокации.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/ultrasound.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="5">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 5 / 30</p>
+    <h1>эндоскоп</h1>
+    <p class="en">endoscope</p>
+    <p class="desc">Прибор с оптикой или камерой для осмотра полостей и полых органов изнутри.</p>
+    <p class="etym">Греч. endon «внутри» и skopein «смотреть». Корень «смотреть» общий со стетоскопом и лапароскопом. Эндо- задаёт место: осмотр изнутри канала, без отдельного разреза брюшной стенки.</p>
+    <div class="notes">Один термин — одна пара: эндоскоп / endoscope. Этимология: Греч. endon «внутри» и skopein «смотреть».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/endoscope.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="6">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 6 / 30</p>
+    <h1>лапароскоп</h1>
+    <p class="en">laparoscope</p>
+    <p class="desc">Эндоскоп для осмотра и работы в брюшной полости через небольшой прокол.</p>
+    <p class="etym">Греч. lapara «мягкий бок, поясница» и skopein «смотреть». Имя взято от бока, куда входили инструментом, а не от общего слова «живот». Поэтому корень не koilia и не abdomen.</p>
+    <div class="notes">Один термин — одна пара: лапароскоп / laparoscope. Этимология: Греч. lapara «мягкий бок, поясница» и skopein «смотреть».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/laparoscope.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="7">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 7 / 30</p>
+    <h1>электрокардиограф</h1>
+    <p class="en">electrocardiograph</p>
+    <p class="desc">Прибор, который записывает электрическую активность сердца в виде кривой.</p>
+    <p class="etym">Греч. kardia «сердце» и graphein «писать», плюс научное electro-. ECG держит латинско-английское C в cardio. EKG держит немецкое K в Kardio. Это один класс приборов. Запись называется электрокардиограмма.</p>
+    <div class="notes">Один термин — одна пара: электрокардиограф / electrocardiograph. Этимология: Греч. kardia «сердце» и graphein «писать», плюс научное electro-.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/ecg.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="8">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 8 / 30</p>
+    <h1>дефибриллятор</h1>
+    <p class="en">defibrillator</p>
+    <p class="desc">Прибор, который коротким электрическим разрядом прекращает фибрилляцию сердца.</p>
+    <p class="etym">Лат. fibra «волокно», уменьшительное fibrilla. Приставка de- «устранить». Имя прибора фиксируют в 1950-х. Фибрилляция — дрожание мышечных волокон вразнобой. Имя прибора собрано из «убрать это дрожание». Разряд бьёт по фибрилляции, а не по остановке сердца без неё.</p>
+    <div class="notes">Один термин — одна пара: дефибриллятор / defibrillator. Этимология: Лат. fibra «волокно», уменьшительное fibrilla. Приставка de- «устранить». Имя прибора фиксируют в 1950-х.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/defibrillator.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="9">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 9 / 30</p>
+    <h1>электрокардиостимулятор</h1>
+    <p class="en">pacemaker</p>
+    <p class="desc">Имплантируемый прибор, который задаёт сердцу ритм электрическими импульсами.</p>
+    <p class="etym">Англ. pace «темп, шаг» из лат. passus «шаг», и maker «тот, кто задаёт». Сначала pacemaker называли собственный узел сердца, который держит ритм. Прибор получил имя этой ткани. Полностью имплантируемый стимулятор — 1958, Стокгольм, Сеннинг и Эльмквист. Русский термин не заменяют на «пейсмейкер».</p>
+    <div class="notes">Один термин — одна пара: электрокардиостимулятор / pacemaker. Этимология: Англ. pace «темп, шаг» из лат. passus «шаг», и maker «тот, кто задаёт».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/pacemaker.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="10">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 10 / 30</p>
+    <h1>аппарат ИВЛ</h1>
+    <p class="en">ventilator</p>
+    <p class="desc">Аппарат искусственной вентиляции лёгких: подаёт в дыхательные пути газовую смесь.</p>
+    <p class="etym">Лат. ventilare «веять, обдувать» от ventus «ветер». Бытовой вентилятор вырос из того же корня. В клинике ventilator — аппарат ИВЛ. Полное русское имя: аппарат искусственной вентиляции лёгких.</p>
+    <div class="notes">Один термин — одна пара: аппарат ИВЛ / ventilator. Этимология: Лат. ventilare «веять, обдувать» от ventus «ветер».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/ventilator.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="11">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 11 / 30</p>
+    <h1>пульсоксиметр</h1>
+    <p class="en">pulse oximeter</p>
+    <p class="desc">Датчик, обычно на палец, который по пульсовой волне света оценивает насыщение гемоглобина кислородом.</p>
+    <p class="etym">Pulse; oxygen из греч. oxys «острый, кислый» и элемента -gen; meter из греч. metron «мера». Имя кислорода у Лавуазье значило «рождающий кислоты». Пульсоксиметр отделяет пульсирующую часть светового сигнала от постоянной. Этот принцип связали с работой Такуо Аояги, 1970-е.</p>
+    <div class="notes">Один термин — одна пара: пульсоксиметр / pulse oximeter. Этимология: Pulse; oxygen из греч. oxys «острый, кислый» и элемента -gen; meter из греч. metron «мера».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/pulseox.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="12">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 12 / 30</p>
+    <h1>аппарат гемодиализа</h1>
+    <p class="en">hemodialysis machine</p>
+    <p class="desc">Аппарат, который через полупроницаемую мембрану выводит из крови продукты обмена, когда свои почки этого не делают.</p>
+    <p class="etym">Греч. haima «кровь», dia «сквозь», lysis «развязывание». Диализ — прохождение через перегородку, не «растворение почки». Один из первых рабочих клинических аппаратов собрал Виллем Колф в 1940-х.</p>
+    <div class="notes">Один термин — одна пара: аппарат гемодиализа / hemodialysis machine. Этимология: Греч. haima «кровь», dia «сквозь», lysis «развязывание».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/dialysis.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="13">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 13 / 30</p>
+    <h1>инфузионный насос</h1>
+    <p class="en">infusion pump</p>
+    <p class="desc">Насос, который подаёт раствор в вену с заданной скоростью.</p>
+    <p class="etym">Лат. infundere «вливать»: in- и fundere «лить». Родовое английское имя — infusion pump. «Инфузомат» — имя линейки B. Braun (Infusomat). В термине его не ставят на место всего класса насосов.</p>
+    <div class="notes">Один термин — одна пара: инфузионный насос / infusion pump. Этимология: Лат. infundere «вливать»: in- и fundere «лить».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/infusion.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="14">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 14 / 30</p>
+    <h1>кохлеарный имплант</h1>
+    <p class="en">cochlear implant</p>
+    <p class="desc">Имплант, который переводит звук в электрические импульсы для слухового нерва.</p>
+    <p class="etym">Лат. cochlea «улитка» из греч. kokhlias «улитка». Так названа спираль внутреннего уха. Имя импланта от формы этой полости, не от фамилии и не от слова «слух».</p>
+    <div class="notes">Один термин — одна пара: кохлеарный имплант / cochlear implant. Этимология: Лат. cochlea «улитка» из греч. kokhlias «улитка».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/cochlear.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="15">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 15 / 30</p>
+    <h1>стент</h1>
+    <p class="en">stent</p>
+    <p class="desc">Трубчатый каркас, который удерживает открытым просвет сосуда или протока.</p>
+    <p class="etym">Фамилия английского дантиста Чарлза Томаса Стента (1807–1885). Стент улучшил состав для зубных слепков, Stent&#x27;s compound. Хирурги перенесли фамилию на опору, которая держит форму ткани. Сосудистая сетка — смысл второй половины XX века. Сам Стент её не делал. Со stentorian «громогласный» фамилия не связана: то греческий глашатай Стентор.</p>
+    <div class="notes">Один термин — одна пара: стент / stent. Этимология: Фамилия английского дантиста Чарлза Томаса Стента (1807–1885).</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/stent.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="16">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 16 / 30</p>
+    <h1>катетер</h1>
+    <p class="en">catheter</p>
+    <p class="desc">Гибкая трубка, которую вводят в сосуд, проток или полость.</p>
+    <p class="etym">Греч. katheter «то, что опускают», от kathienai «спускать, вводить». Исходная картина — трубку спускают в полость. Слово старше современных сосудистых катетеров и не привязано к одной анатомической зоне.</p>
+    <div class="notes">Один термин — одна пара: катетер / catheter. Этимология: Греч. katheter «то, что опускают», от kathienai «спускать, вводить».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/catheter.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="17">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 17 / 30</p>
+    <h1>шприц</h1>
+    <p class="en">syringe</p>
+    <p class="desc">Поршневой инструмент: набирает жидкость и выталкивает её через узкий канал.</p>
+    <p class="etym">Англ. syringe — из греч. syrinx «трубка, свирель». Рус. шприц — из нем. Spritze «брызгалка», от spritzen «брызгать». Два клинических имени пришли разными дорогами и не являются переводом друг друга. Греческая сиринга — полая трубка. Немецкое слово слышит брызги поршня.</p>
+    <div class="notes">Один термин — одна пара: шприц / syringe. Этимология: Англ. syringe — из греч. syrinx «трубка, свирель». Рус. шприц — из нем. Spritze «брызгалка», от spritzen «брызгать».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/syringe.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="18">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 18 / 30</p>
+    <h1>стетоскоп</h1>
+    <p class="en">stethoscope</p>
+    <p class="desc">Прибор, который проводит к уху врача звуки тела, прежде всего сердца и лёгких.</p>
+    <p class="etym">Греч. stethos «грудь» и skopein «смотреть». Рене Лаэннек, 1816. В корне стоит «смотреть», хотя прибор слушают: для Лаэннека выслушивание входило в осмотр. По его рассказу, он свернул лист бумаги в трубку, чтобы не прикладывать ухо прямо к груди пациентки.</p>
+    <div class="notes">Один термин — одна пара: стетоскоп / stethoscope. Этимология: Греч. stethos «грудь» и skopein «смотреть». Рене Лаэннек, 1816.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/stethoscope.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="19">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 19 / 30</p>
+    <h1>глюкометр</h1>
+    <p class="en">blood glucose meter</p>
+    <p class="desc">Портативный прибор, который измеряет концентрацию глюкозы в капле крови.</p>
+    <p class="etym">Греч. gleukos «сладкое вино» дало glucose. Meter — греч. metron «мера». Glucometer начинался как торговая марка. В русском «глюкометр» стало родовым именем прибора. В английском родовой термин держат полностью: blood glucose meter.</p>
+    <div class="notes">Один термин — одна пара: глюкометр / blood glucose meter. Этимология: Греч. gleukos «сладкое вино» дало glucose. Meter — греч. metron «мера».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/glucose.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="20">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 20 / 30</p>
+    <h1>наркозный аппарат</h1>
+    <p class="en">anesthesia machine</p>
+    <p class="desc">Аппарат, который дозирует дыхательную смесь и средства для анестезии.</p>
+    <p class="etym">Греч. an- «без» и aisthesis «ощущение». Слово anaesthesia в 1846 году предложил Оливер Уэнделл Холмс. Сначала появилось имя состояния «без ощущения», потом аппарат, который это состояние поддерживает газами. В британском написании anaesthesia, в американском anesthesia. Русский термин — наркозный аппарат.</p>
+    <div class="notes">Один термин — одна пара: наркозный аппарат / anesthesia machine. Этимология: Греч. an- «без» и aisthesis «ощущение». Слово anaesthesia в 1846 году предложил Оливер Уэнделл Холмс.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/anesthesia.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="21">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 21 / 30</p>
+    <h1>тонометр</h1>
+    <p class="en">sphygmomanometer</p>
+    <p class="desc">Прибор с манжетой, который измеряет артериальное давление.</p>
+    <p class="etym">Греч. sphygmos «пульс» и манометр. Манометр собрал Варриньон из греч. manos «редкий, тонкий» и metron «мера». Клиническое слово около 1881 года ввёл Карл фон Баш. Полное имя — сфигмоманометр, в русской палате короткое — тонометр. Это один прибор. Манжету упростил Рива-Роччи (1896), диастолу по звукам добавил Коротков (1905).</p>
+    <div class="notes">Один термин — одна пара: тонометр / sphygmomanometer. Этимология: Греч. sphygmos «пульс» и манометр. Манометр собрал Варриньон из греч. manos «редкий, тонкий» и metron «мера». Клиническое слово около 1881 года ввёл Карл фон Баш.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/tonometer.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="22">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 22 / 30</p>
+    <h1>отоскоп</h1>
+    <p class="en">otoscope</p>
+    <p class="desc">Прибор с воронкой и светом для осмотра наружного слухового прохода и барабанной перепонки.</p>
+    <p class="etym">Греч. ous, otos «ухо» и skopein «смотреть». Тот же корень «смотреть», что у эндоскопа. Ото- ограничивает осмотр ухом.</p>
+    <div class="notes">Один термин — одна пара: отоскоп / otoscope. Этимология: Греч. ous, otos «ухо» и skopein «смотреть».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/otoscope.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="23">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 23 / 30</p>
+    <h1>электроэнцефалограф</h1>
+    <p class="en">electroencephalograph</p>
+    <p class="desc">Прибор, который записывает электрическую активность головного мозга.</p>
+    <p class="etym">Греч. enkephalos «то, что в голове»: en «в» и kephale «голова», плюс graphein «писать». Запись у человека связали с Хансом Бергером, 1920-е. Короткое имя записи — ЭЭГ. Английское сокращение EEG держит ту же тройку корней: электричество, мозг, запись.</p>
+    <div class="notes">Один термин — одна пара: электроэнцефалограф / electroencephalograph. Этимология: Греч. enkephalos «то, что в голове»: en «в» и kephale «голова», плюс graphein «писать». Запись у человека связали с Хансом Бергером, 1920-е.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/eeg.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="24">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 24 / 30</p>
+    <h1>небулайзер</h1>
+    <p class="en">nebulizer</p>
+    <p class="desc">Прибор, который превращает жидкое лекарство в туман для вдоха.</p>
+    <p class="etym">Лат. nebula «туман, облако». Имя описывает облако капель, не насос и не кислородный баллон. В дыхательные пути попадает взвесь, которую даёт этот туман.</p>
+    <div class="notes">Один термин — одна пара: небулайзер / nebulizer. Этимология: Лат. nebula «туман, облако».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/nebulizer.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="25">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 25 / 30</p>
+    <h1>инкубатор</h1>
+    <p class="en">infant incubator</p>
+    <p class="desc">Закрытая кроватка, которая держит тепло и влажность для недоношенного или больного новорождённого.</p>
+    <p class="etym">Лат. incubare «лежать сверху», как птица на яйцах. Франц. couveuse от couver «высиживать» дало русское «кювез». Инкубатор и кювез — один класс кроваток, два пути слова. В паре с английским держат infant incubator. Кювез не ставят вторым английским именем.</p>
+    <div class="notes">Один термин — одна пара: инкубатор / infant incubator. Этимология: Лат. incubare «лежать сверху», как птица на яйцах. Франц. couveuse от couver «высиживать» дало русское «кювез».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/incubator.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="26">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 26 / 30</p>
+    <h1>литотриптер</h1>
+    <p class="en">lithotripter</p>
+    <p class="desc">Аппарат, который дробит камень в почке или мочеточнике ударной волной снаружи тела.</p>
+    <p class="etym">Греч. lithos «камень» и tribein «тереть, дробить». Имя собрано из «дробить камень». Дистанционный ударно-волновой аппарат вышел в клинику около 1980 года в Мюнхене. Резать, чтобы достать камень, этот корень не обещает.</p>
+    <div class="notes">Один термин — одна пара: литотриптер / lithotripter. Этимология: Греч. lithos «камень» и tribein «тереть, дробить».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/lithotripter.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="27">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 27 / 30</p>
+    <h1>холтеровский монитор</h1>
+    <p class="en">Holter monitor</p>
+    <p class="desc">Носимый регистратор, который пишет электрокардиограмму, пока человек ходит и спит.</p>
+    <p class="etym">Фамилия американского биофизика Нормана Холтера. Носимую запись он довёл до клинического прибора в середине XX века. Имя от человека, не от греческого корня. Монитор пишет обычную ЭКГ долго, а не одну кривую в кабинете.</p>
+    <div class="notes">Один термин — одна пара: холтеровский монитор / Holter monitor. Этимология: Фамилия американского биофизика Нормана Холтера. Носимую запись он довёл до клинического прибора в середине XX века.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/holter.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="28">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 28 / 30</p>
+    <h1>спирометр</h1>
+    <p class="en">spirometer</p>
+    <p class="desc">Прибор, который измеряет объёмы и потоки воздуха при дыхании.</p>
+    <p class="etym">Лат. spirare «дышать» и греч. metron «мера». Клинический прибор для жизненной ёмкости лёгких связали с Джоном Хатчинсоном, Лондон, 1846. Корень общий с respiration и ventilator: дыхание. Спирометр измеряет, аппарат ИВЛ вдувает.</p>
+    <div class="notes">Один термин — одна пара: спирометр / spirometer. Этимология: Лат. spirare «дышать» и греч. metron «мера». Клинический прибор для жизненной ёмкости лёгких связали с Джоном Хатчинсоном, Лондон, 1846.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/spirometer.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="29">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 29 / 30</p>
+    <h1>маммограф</h1>
+    <p class="en">mammography system</p>
+    <p class="desc">Рентгеновский аппарат, который снимает молочную железу.</p>
+    <p class="etym">Лат. mamma «грудь, молочная железа» и греч. graphein «писать». Mamma — детское латинское слово для груди. Аппарат остаётся рентгеновским: другое имя задаёт орган, не другой вид лучей.</p>
+    <div class="notes">Один термин — одна пара: маммограф / mammography system. Этимология: Лат. mamma «грудь, молочная железа» и греч. graphein «писать».</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/mammograph.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide term" data-i="30">
+  <div class="body">
+    <p class="kicker">Медицинская техника · 30 / 30</p>
+    <h1>троакар</h1>
+    <p class="en">trocar</p>
+    <p class="desc">Острый стилет в трубке: им прокалывают стенку, стилет вынимают, канюля остаётся для инструмента или оттока.</p>
+    <p class="etym">Франц. trocart, XVII век. Переделка trois-quart: trois «три» и carre «грань». Написание позже сблизили с trois-quarts. Имя от трёх режущих граней острия, не от «трёх четвертей часа». Через оставшуюся канюлю входят лапароскопом и другими инструментами.</p>
+    <div class="notes">Один термин — одна пара: троакар / trocar. Этимология: Франц. trocart, XVII век. Переделка trois-quart: trois «три» и carre «грань». Написание позже сблизили с trois-quarts.</div>
+  </div>
+  <div class="photo">
+    <img src="Medical_equipment_photos/trocar.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide dark close-slide">
+  <p class="kicker">Итог</p>
+  <h1>Один прибор — одна пара</h1>
+  <p class="lede">Электрокардиостимулятор, не «пейсмейкер». Аппарат ИВЛ, не «вентилятор». Глюкометр по-английски — blood glucose meter.</p>
+  <div class="notes">Таблица для печати: Medical_equipment_terms.html. Словарь курса: glossary/slovar.html.</div>
+</section>
+
+</div>
+<div class="hud"><span>← → · пробел · N — заметки</span><span id="idx">1 / 32</span></div>
+<script>
+(function () {
+  var slides = document.getElementsByClassName("slide");
+  var i = 0;
+  var idx = document.getElementById("idx");
+  var hud = document.querySelector(".hud");
+  function show(n) {
+    if (n < 0) n = 0;
+    if (n >= slides.length) n = slides.length - 1;
+    slides[i].className = slides[i].className.replace(/\bon\b/g, "").replace(/\s+/g, " ").trim();
+    i = n;
+    if (slides[i].className.indexOf("on") < 0) slides[i].className += " on";
+    idx.textContent = (i + 1) + " / " + slides.length;
+    hud.style.color = /\bdark\b/.test(slides[i].className) ? "#a8c4d8" : "#5c6778";
+    try {
+      var h = "#" + String(i + 1);
+      if (location.hash !== h) location.hash = String(i + 1);
+    } catch (e) {}
+  }
+  window.addEventListener("hashchange", function () {
+    var h = parseInt((location.hash || "").replace("#", ""), 10);
+    if (h) show(h - 1);
+  });
+  function onKey(e) {
+    var k = e.key;
+    if (k === "ArrowRight" || k === " " || k === "PageDown" || k === "ArrowDown") { e.preventDefault(); show(i + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp" || k === "ArrowUp") { e.preventDefault(); show(i - 1); }
+    else if (k === "n" || k === "N") {
+      document.body.className = document.body.className.indexOf("notes-on") >= 0 ? "" : "notes-on";
+    }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+  }
+  document.addEventListener("keydown", onKey);
+  var startX = 0;
+  document.addEventListener("touchstart", function (e) {
+    if (e.changedTouches && e.changedTouches[0]) startX = e.changedTouches[0].clientX;
+  });
+  document.addEventListener("touchend", function (e) {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (dx < -40) show(i + 1);
+    else if (dx > 40) show(i - 1);
+  });
+  var h0 = parseInt((location.hash || "").replace("#", ""), 10);
+  show(h0 ? h0 - 1 : 0);
+})();
+</script>
+</body>
+</html>
